@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The weighted union-set conjecture is false"
+  description: >-
+    A Lean 4 / Mathlib proof that the weighted union-set conjecture (Gowers, Polymath11) is false,
+    following Yimeng Wang (arXiv:2609.25101). A weight w on the subsets of a finite set V is
+    admissible if it is nonnegative, vanishes on the empty set, satisfies
+    min (w A) (w B) ≤ w (A ∪ B) and is not identically zero. The conjecture asks for an absolute
+    constant c > 0 such that every admissible weight has an element x carrying at least a c fraction
+    of the total weight. The formalization shows that for every ε > 0 there is a finite set and an
+    admissible weight in which every element carries less than an ε fraction. The construction
+    takes a chain of nested union-closed families, none containing the empty set, and the weight that
+    gives each family the uniform probability weight; a clone and auxiliary-block extension
+    produces, by induction, chains in which every element is rare in all larger families. The
+    result does not concern Frankl's union-closed sets conjecture itself (indicator weights).
+  authors:
+    - "Vlad George Iftode"
+  license: "CC-BY-NC-4.0"
+  responsible_maintainers:
+    - "Vlad George Iftode"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "The weighted union-set conjecture is false"
+    authors:
+      - "Yimeng Wang"
+    id: "arxiv:2609.25101"
+    type: "paper"
+    location: "https://arxiv.org/abs/2609.25101"
+    relationship: "formalizes"
+    note: >-
+      The disproof of the conjecture. The Lean proof follows the argument of the preprint; the
+      preprint is unrefereed and its author was not involved.
+    license: "all rights reserved"
+    author_endorsement: "not-contacted"
+  - title: "Polymath11: Frankl's union-closed conjecture"
+    authors:
+      - "T. Gowers"
+      - "and other participants"
+    type: "website"
+    location: "https://gowers.wordpress.com/2016/01/21/frankls-union-closed-conjecture-a-possible-polymath-project/"
+    relationship: "background"
+    note: "The weighted version of the conjecture was asked in the discussion of this project."
+    license: "n/a"
+    author_endorsement: "n/a"
+
+status:
+  scope: >-
+    The refutation of the weighted union-set conjecture as stated in the Challenge. Frankl's
+    union-closed sets conjecture is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic); several models, per-session model not recorded"]
+      framework: "Claude Code (Anthropic), in the SLIME multi-agent environment"
+      tool_setup: >-
+        All proofs and the Palomar packaging were written by Claude agents and checked with Lean
+        (Lean v4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842), including #print axioms
+        and a compile of the Solution against the Challenge.
+      cost:
+        wall_time: "about one day across sessions"
+        spend_usd: "subscription-based"
+        hardware: "local machine and GitHub Actions"
+      prompting_notes: "Natural-language goals from the maintainer; the agents chose the proof route."
+  spend_usd: "subscription-based"
+  notes: >-
+    The theorem was chosen by the maintainer's agents from a census of recent arXiv disproofs;
+    the Lean proofs are AI-generated and mechanically verified: no sorry, axioms limited to
+    propext, Classical.choice and Quot.sound.
+
+fidelity:
+  divergences: >-
+    (a) The statement is written for this entry; it has no counterpart in formal-conjectures at the
+    time of writing. (b) The conjecture is formalized for weights with values in the reals on
+    Finset V for V a finite type, with the fraction taken as a quotient of two finite sums; the
+    quantifier over the constant c is existential and absolute. (c) The Lean proof follows the
+    argument of the preprint but is organized differently (mixture weights, a labelled chain,
+    and an exact count of an explicit family).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude agents of the SLIME environment, acting for the maintainer"
+  notes: >-
+    The statement was compared with the definition in the preprint by Claude agents. No independent
+    human review has been performed. No mathematical novelty is claimed: the disproof is Wang's.
+
+alignment:
+  namespace: "WeightedUnionSet"
+  statements:
+    - {source: "The weighted union-set conjecture (Gowers, Polymath11) is false (Wang, arXiv:2609.25101)", lean: "WeightedUnionSet.weighted_union_set_false", module: "WeightedUnionSetChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community; Yimeng Wang for the disproof; the Polymath11 participants.

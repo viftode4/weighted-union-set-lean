@@ -1,0 +1,18 @@
+{
+  "challenge_module": "WeightedUnionSetChallenge",
+  "solution_module": "WeightedUnionSetSolution",
+  "theorem_names": [
+    "WeightedUnionSet.weighted_union_set_false"
+  ],
+  "definition_names": [
+    "WeightedUnionSet.Admissible",
+    "WeightedUnionSet.freq",
+    "WeightedUnionSet.WeightedUnionSetConjecture"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
