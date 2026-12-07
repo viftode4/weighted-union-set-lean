@@ -31,3 +31,7 @@ The audited statement is [`WeightedUnionSetChallenge.lean`](WeightedUnionSetChal
 
 `#print axioms WeightedUnionSet.weighted_union_set_false` lists `propext`, `Classical.choice` and
 `Quot.sound` only. Lean v4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+
+## Related work
+
+A separate Lean 4 formalization of the same preprint exists in [google-deepmind/formal-papers-2026](https://github.com/google-deepmind/formal-papers-2026/tree/main/arxiv/2609.25101) (imported 2026-12-05). This repository's proof was written independently and copies nothing from it.
